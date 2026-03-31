@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>testezinho</title>
+    <link rel="stylesheet" href="testar.css">
+</head>
+<body>
+    <div class="container" id="painel-principal">
+        <img src="chiikawa.gif" 
+             alt="Gif fofo" class="imagem-amor">
+        
+        <h1 id="pergunta">Você me ama po?</h1>
+
+        <div class="botoes">
+            <button id="btn-sim">Sim</button>
+            <button id="btn-nao">Não</button>
+        </div>
+    </div>
+
+    <div class="container sucesso" id="painel-sucesso">
+        <img src="ola.gif"
+             class="imagem-amor">
+        <h1>eu tambem te amo po!</h1>
+    </div>
+
+    <script>
+        const btnSim = document.getElementById('btn-sim');
+        const btnNao = document.getElementById('btn-nao');
+        const painelPrincipal = document.getElementById('painel-principal');
+        const painelSucesso = document.getElementById('painel-sucesso');
+
+        let escalaSim = 1;
+        let escalaNao = 1;
+
+        btnNao.addEventListener('click', () => {
+            // Aumenta o botão Sim
+            escalaSim += 0.4;
+            btnSim.style.transform = `scale(${escalaSim})`;
+
+            // Diminui o botão Não
+            escalaNao -= 0.15;
+            btnNao.style.transform = `scale(${escalaNao})`;
+
+            // Se o botão Não ficar muito pequeno, ele some
+            if (escalaNao <= 0.2) {
+                btnNao.style.display = 'none';
+            }
+        });
+
+        btnSim.addEventListener('click', () => {
+            painelPrincipal.style.display = 'none';
+            painelSucesso.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
